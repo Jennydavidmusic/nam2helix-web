@@ -44,3 +44,14 @@ def correction(req:Request):
         shutil.rmtree(tmp)
         raise HTTPException(422,str(e))
     return FileResponse(out,filename="NAM2Helix.wav",media_type="audio/wav",headers={"X-Error-Before":str(report["before_db"]),"X-Error-After":str(report["after_db"])},background=BackgroundTask(shutil.rmtree,tmp))
+
+
+# Serve only the frontend modules. Reference recordings and server files are private.
+FRONTEND_MODULES={"app.js","tone3000.js","capture-types.js","dsp.js",
+                  "extract-ir.js","ir-variants.js","local-link.js"}
+
+@app.get("/{module}")
+def frontend_module(module:str):
+    if module not in FRONTEND_MODULES:
+        raise HTTPException(404,"Not found")
+    return FileResponse(ROOT/module,media_type="text/javascript")

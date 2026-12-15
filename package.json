@@ -1,0 +1,6 @@
+{
+  "name": "nam2helix-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}
