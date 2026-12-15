@@ -5,7 +5,7 @@ export function variants(ir){
   let l=0,h=0;const a=1-Math.exp(-2*Math.PI*250/48000),b=1-Math.exp(-2*Math.PI*3000/48000);
   return Float64Array.from(ir,x=>{l+=a*(x-l);h+=b*(x-h);return x+(10**(low/20)-1)*l+(10**(high/20)-1)*(x-h)});
  }
- const result={Warm:shape(2,-2),Balanced:Float64Array.from(ir),Bright:shape(-1,2)};
+ const result={Fat:shape(2,-2),Classic:Float64Array.from(ir),Sparkle:shape(-1,2)};
  const peak=Math.max(...Object.values(result).map(x=>Math.max(...x.map(Math.abs))));
  if(peak<=0)throw Error('Silent IR');
  for(const x of Object.values(result))for(let i=0;i<x.length;i++)x[i]*=0.95/peak;
